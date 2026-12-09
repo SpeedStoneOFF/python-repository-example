@@ -36,6 +36,14 @@ Run the application:
 uvicorn app.main:app --reload
 ```
 
+## Running without the API server
+
+To run the application as a regular Python script:
+
+```bash
+python -m app.main
+```
+
 ## API Documentation
 
 After starting the server, the following endpoints are available:
