@@ -26,3 +26,11 @@ SessionLocal = sessionmaker(
 )
 
 Base = declarative_base()
+
+# Получение сессии базы данных для API
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
