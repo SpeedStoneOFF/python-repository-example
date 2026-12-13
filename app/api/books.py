@@ -35,13 +35,14 @@ def read_book(book_id: int, db: Session = Depends(get_db)):
 # Создание книги
 @router.post("/", response_model=BookResponse, status_code=status.HTTP_201_CREATED)
 def create_book(book: BookCreate, db: Session = Depends(get_db)):
-    category = crud.get_category(db, book.category_id)
+    if book.category_id is not None:
+        category = crud.get_category(db, book.category_id)
 
-    if category is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Категория не найдена"
-        )
+        if category is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Категория не найдена"
+            )
 
     return crud.create_book(
         db=db,
@@ -53,7 +54,6 @@ def create_book(book: BookCreate, db: Session = Depends(get_db)):
     )
 
 
-# Обновление книги
 @router.put("/{book_id}", response_model=BookResponse)
 def update_book(book_id: int, book: BookUpdate, db: Session = Depends(get_db)):
     existing_book = crud.get_book(db, book_id)
@@ -64,13 +64,14 @@ def update_book(book_id: int, book: BookUpdate, db: Session = Depends(get_db)):
             detail="Книга не найдена"
         )
 
-    category = crud.get_category(db, book.category_id)
+    if book.category_id is not None:
+        category = crud.get_category(db, book.category_id)
 
-    if category is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Категория не найдена"
-        )
+        if category is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Категория не найдена"
+            )
 
     return crud.update_book(
         db=db,
@@ -81,7 +82,6 @@ def update_book(book_id: int, book: BookUpdate, db: Session = Depends(get_db)):
         url=str(book.url),
         category_id=book.category_id
     )
-
 
 # Удаление книги
 @router.delete("/{book_id}")
