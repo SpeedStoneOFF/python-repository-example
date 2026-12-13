@@ -17,10 +17,12 @@ def main():
 
         print("\n=== Книги ===")
         for book in get_books(db):
+            category_name = book.category.name if book.category else "Без категории"
+            
             print(
                 f"{book.id}. {book.title} — {book.author} "
-                f"(категория: {book.category.name})"
-            )
+                f"(категория: {category_name})"
+                )
 
     finally:
         db.close()

@@ -108,8 +108,7 @@ def update_book(
             book.price = price
         if url is not None:
             book.url = str(url)
-        if category_id is not None:
-            book.category_id = category_id
+        book.category_id = category_id
 
         db.commit()
         db.refresh(book)
